@@ -1,66 +1,58 @@
-# Automação de Envio de Mensagens no WhatsApp com PyWhatKit
+# 💬 Automação de Mensagens no WhatsApp
 
-Este projeto automatiza o envio de mensagens pelo WhatsApp utilizando a biblioteca `pywhatkit`. O código permite cadastrar pessoas, armazenar suas informações em uma planilha Excel e enviar mensagens de maneira automatizada para todos os contatos salvos.
+Script em Python que cadastra contatos pelo terminal, envia uma mensagem de teste pelo WhatsApp Web e salva os dados cadastrados em uma planilha Excel.
 
-## Funcionalidades
+## ✨ Funcionalidades
 
-- Cadastrar pessoas (nome, idade e número de telefone).
-- Validar e formatar os números de telefone antes de enviar as mensagens.
-- Salvar os dados cadastrados em uma planilha Excel (`meu_arquivo.xlsx`).
-- Enviar mensagens automatizadas para todos os contatos salvos.
-- Notificar quando a tarefa for concluída usando o `win10toast`.
-- Fechar o WhatsApp Web após cada envio para evitar problemas de repetição de mensagens.
+- Cadastrar nome, idade e número de telefone de cada contato
+- Exibir os contatos cadastrados em formato de tabela no terminal
+- Enviar uma mensagem de teste para os números informados
+- Fechar a aba do WhatsApp Web após cada envio
+- Exibir uma notificação no Windows ao concluir os envios
+- Salvar os contatos no arquivo `meu_arquivo.xlsx`
 
-## Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
-- **Python** 🐍
-- **PyWhatKit** (para automação de envio de mensagens)
-- **PyAutoGUI** (para controlar a interface do WhatsApp Web)
-- **Pandas** (para manipulação dos dados)
-- **Win10Toast** (para notificações no Windows)
+- **Python**
+- **PyWhatKit** — envio de mensagens pelo WhatsApp Web
+- **PyAutoGUI** — controle da aba do navegador
+- **Pandas** — organização dos dados e criação da planilha
+- **OpenPyXL** — suporte à escrita do arquivo Excel
+- **Win10Toast** — notificação no Windows
 
-## Como Usar
+## ▶️ Como executar
 
-### Instalar as Dependências
+> Este projeto foi feito para uso no **Windows**, com o WhatsApp Web aberto e conectado no navegador.
 
-Antes de rodar o código, instale as bibliotecas necessárias:
+1. Instale as dependências:
 
 ```bash
 pip install pywhatkit pyautogui pandas openpyxl win10toast
 ```
 
-### Executar o Código
-
-No terminal, execute:
+2. Execute o script:
 
 ```bash
-python whatsapp-msgs-to-excel-main.py
+python automaçao_de_mensagens.py
 ```
 
-### Interação com o Código
+3. Informe nome, idade e telefone de cada contato. Use o número no formato internacional, por exemplo: `+554999999999`.
+4. Ao terminar o cadastro, confirme a opção de salvar para iniciar os envios e gerar a planilha.
 
-- O programa solicitará o nome, a idade e o número de telefone de cada pessoa.
-- Você pode continuar adicionando pessoas ou, ao final, optar por salvar as informações em uma planilha Excel.
-- Após isso, você será perguntado se deseja enviar mensagens para os números cadastrados.
-- O WhatsApp Web será usado para enviar as mensagens automaticamente.
-  
-### Notificação de Tarefa Concluída
+## 📁 Estrutura do projeto
 
-Quando todas as mensagens forem enviadas, uma notificação será exibida no seu computador indicando que a tarefa foi concluída com sucesso.
-
-## Observações Importantes
-
-- **WhatsApp Web precisa estar aberto e logado** no navegador. O código vai usar a interface web para enviar as mensagens.
-- A função `sendwhatmsg_instantly` pode levar alguns segundos para enviar a mensagem, então o código aguarda entre cada envio para garantir que o WhatsApp Web processe corretamente.
-- Os números de telefone devem estar no formato internacional (ex: +55 para Brasil), sem espaços ou hífens.
-- O código fecha a aba do WhatsApp Web automaticamente após o envio de cada mensagem, para evitar que as mensagens sejam enviadas repetidamente para o mesmo número.
-
-## Contribuindo
-
-Se você encontrar algum erro ou quiser sugerir melhorias, fique à vontade para abrir uma **Issue** ou até mesmo contribuir para o projeto com um **Pull Request**.
-
-## Contato
-
-Caso tenha dúvidas, sinta-se à vontade para entrar em contato ou abrir uma nova issue.
-
+```text
+whatsapp-msgs-to-excel/
+├── automaçao_de_mensagens.py   # Script principal
+└── README.md
 ```
+
+## ⚠️ Observações
+
+- O WhatsApp Web precisa estar aberto e conectado antes do envio.
+- O script aguarda alguns segundos entre os envios para dar tempo de o WhatsApp Web processar cada mensagem.
+- Use a automação apenas com contatos que autorizaram receber mensagens e respeite as regras do WhatsApp.
+
+## 📌 Status
+
+Projeto de estudo funcional, criado para praticar automação com Python, manipulação de dados e integração com planilhas Excel.
